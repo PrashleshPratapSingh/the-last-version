@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040817">
+  <title>The Last Version</title>
+  <link rel="preload" href="assets/monsoon.png" as="image">
+  <link rel="preload" href="assets/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="screen">
+  <div id="night" aria-hidden="true">
+    <img src="assets/monsoon.png" alt="" draggable="false">
+    <canvas id="weather" width="836" height="470"></canvas>
+    <div id="glow"></div>
+  </div>
+
+  <section id="home" aria-label="Main menu">
+    <h1 aria-label="The Last Version"><canvas id="logo" width="468" height="200"></canvas></h1>
+    <nav id="titleMenu" class="menu" aria-label="Play"></nav>
+  </section>
+  <footer id="foot">
+    <div class="legend"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Select</div>
+    <div class="tools">
+      <button id="sound" aria-label="Toggle sound"></button>
+      <button id="full" aria-label="Full screen" title="Full screen (F)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <section id="play" hidden>
+    <header>
+      <div><span id="clock"></span><h2 id="location"></h2></div>
+      <div id="goal"></div>
+      <button id="pause" aria-label="Pause game" title="Pause (Esc)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3V17M14 3V17" stroke-width="4"/></svg>
+      </button>
+    </header>
+    <div id="stage">
+      <canvas id="map" width="700" height="350" aria-label="Campus map. Use arrows to walk or click a destination."></canvas>
+      <div id="caption" role="status"></div>
+    </div>
+    <div id="panel">
+      <div id="dialogue" hidden>
+        <canvas id="face" width="24" height="24"></canvas>
+        <div><h3 id="name"></h3><p id="line" aria-live="polite"></p><div id="answers"></div></div>
+        <button id="advance" aria-label="Next line">▼</button>
+      </div>
+      <div id="inventory" hidden></div>
+      <div id="walk"></div>
+    </div>
+  </section>
+  <section id="overlay" hidden aria-label="Options">
+    <div id="sheet"><h2 id="heading"></h2><div id="info"></div><nav id="options" class="menu"></nav></div>
+  </section>
+  <div id="fade" aria-hidden="true"></div>
+</main>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="sprites.js"></script>
+<script src="ascii.js"></script>
+<script src="rooms.js"></script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
+<!-- Title artwork: assets/monsoon.png. Built-in ImageGen prompt
+Use case: stylized-concept
+Asset type: finished fullscreen pixel-art environment for a melancholy narrative indie game main menu, horizontal wide 16:9 landscape, no lettering.
+A deeply atmospheric single wide cinematic shot from inside a cramped Indian university hostel dorm room at 2am in monsoon. An adult male engineering student in a loose dark navy hooded sweatshirt with tousled black hair sits in a desk chair hunched toward a glowing open laptop, seen in profile from behind, facing LEFT. Lonely, intimate, thoughtful. His outline and strands of hair are strongly rim-lit in icy sky blue. His laptop screen has just a few pale short blue terminal dash marks. He is at 76% from left edge and center vertically; the laptop at 61%. Beyond them a large broad rain-streaked rectangular window fills most of the RIGHT half with a breathtaking luminous midnight cobalt sky, layers of blue rain mist, silhouettes of concrete campus buildings and rooftops receding into distance with tiny scattered golden-orange lit windows, water tanks, antennas and sagging cables. A single small warm ORANGE anglepoise lamp to the LEFT of laptop illuminates loose study papers, a mug and a stack of books in intimate amber light. Some subtle pinned scraps of paper on the wall. Desk crosses bottom-right. Very dark foreground.
+CRITICAL layout: Everything important in RIGHT 55% of picture. The entire left 42 percent is very very dark uninterrupted blue-black wall in deep shadow with barely perceptible pixel details like faint outlines of a shelf and hanging cables for negative space at left, blending naturally with the rest of the room. No lights, no people, no bright forms on left. Full bleed, no frames.
+Style: exquisite handmade 16-bit pixel art scene like a lovingly drawn 90s point and click adventure background at 480x270 upscaled with nearest neighbor. Crisp square chunky pixels visible, individual pixel clusters, deliberate stair-step edges and restrained pixel dithering. Limited dark palette of deep navy shadows, rich indigo, electric cornflower-blue rainy sky, tiny amber orange highlights. High visual clarity, strong silhouettes, painterly lighting rendered entirely with pixels. No smooth lines, no photorealism, no 3D, no logos, no UI, no legible text, no title, no watermark.
+-->
+<!-- Built-in ImageGen environment prompts (assets/hostel.png, assets/lab.png, assets/garden.png)
+Game environment background atlas, two equal horizontal 2:1 panoramas stacked edge-to-edge vertically, perfectly square overall file. EXACT split at 50% height. Both are whole different settings in the same game. No borders, NO letters, no words, NO figures, NO characters, NO UI. Beautiful crisp hand-crafted 16-bit PIXEL ART with deliberate visible square pixels, chunky clusters, atmospheric pixel lighting like a premium 90s point and click adventure. Camera straight-on orthographic side view, as if cut away fourth wall, slight downward view of floor. All walls straight and horizontal. Show full room. Everything in back half and along edges, FRONT THIRD IS OPEN WALKABLE floor, dark floorboards or tiles with bands of blue reflections and shadows, open and empty for a walking player sprite. Moody Indian university at 2 am in a monsoon. Deep near-black navy shadows, saturated luminous electric BLUE window light and rich golden amber practical lighting. Very detailed, lived-in.
+TOP picture: lonely college student's dorm bedroom at night. LEFT rumpled navy blue single bed and shelves of books with posters and pinned notes above. CENTER wide rectangular rain-streaked window with gorgeous luminous cobalt sky, distant silhouettes of campus rooftops with glowing tiny windows, water towers and powerlines. Directly under window CENTER wooden desk with open glowing laptop plus one bright orange anglepoise lamp spilling warm light onto books and mug. A spare wooden chair to the left of the desk. Stack of textbooks beside desk to right. FAR RIGHT closed wooden exit door warm glow coming from cracks of door. 
+BOTTOM picture: a long university hostel corridor. Far left closed door, then glowing red snack vending machine, then a door to common room slightly left of center, a big yellow fusebox with three switches mounted to wall slightly right of center, then a blue rainy window and open stairs at far right. Amber emergency sconces.
+
+Game environment background atlas, two equal horizontal 2:1 panoramas stacked edge-to-edge vertically, perfectly square overall file. EXACT split at 50% height. Both are whole different settings in the same game. No borders, NO letters, no words, NO figures, NO characters, NO UI. Beautiful crisp hand-crafted 16-bit PIXEL ART with deliberate visible square pixels, chunky clusters, atmospheric pixel lighting like a premium 90s point and click adventure. Camera straight-on orthographic side view, as if cut away fourth wall, slight downward view of floor. All walls straight and horizontal. Show full room. Everything in back half and along edges, FRONT THIRD IS OPEN WALKABLE floor, dark floorboards or tiles with bands of blue reflections and shadows, open and empty for a walking player sprite. Moody Indian university at 2 am in a monsoon. Deep near-black navy shadows, saturated luminous electric BLUE window light and rich golden amber practical lighting. Very detailed, lived-in.
+TOP picture: university dorm common lounge. Far left entrance doorway. Worn orange couch on left. Low wooden table with chessboard in center, warm amber pool of light from hanging lamp. Wide blue rain streaked window with city rooftops beyond on right. Tall exit door on far right. 
+BOTTOM picture: an old university computer lab during a blackout. Far left entrance door. One server rack with blinking amber LEDs on left, several beige CRT monitors all dark facing camera on a line of desks across the back center. Big blue rain-streaked windows behind the desks revealing urban campus rooftops at night. On the RIGHT one very special glowing bright mint green computer terminal on a desk with amber lamp, the focus of the composition.
+
+Game environment background atlas, two equal horizontal 2:1 panoramas stacked edge-to-edge vertically, perfectly square overall file. EXACT split at 50% height. No borders, NO letters, NO words, NO characters, NO UI. Beautiful crisp hand-crafted 16-bit PIXEL ART with deliberate visible square pixels, chunky clusters, atmospheric pixel lighting like a premium 90s point and click adventure. Camera straight-on orthographic side view, as if cut away fourth wall, slight downward view of floor. All walls straight and horizontal. Show full room. Everything in back half and along edges, FRONT THIRD IS OPEN WALKABLE floor with bands of blue reflections and shadows, open and empty for a walking player sprite. Moody Indian university at 2 am. Deep near-black navy shadows, saturated luminous electric BLUE moonlight and rich golden amber practical lighting. 
+TOP picture: within a mysterious old ASCII computer game a hidden digital cavern, detailed midnight blue and teal stone dungeon with lush creeping vines and dangling cables, tiny glowing punctuation runes inscribed on walls. Two stone columns at 35% and 65% of width on the back wall. Tall stone archway filled with glowing bright golden light to far right. Small warm lantern on left. Wide empty dark stone floor foreground. 
+BOTTOM picture: Secret campus courtyard rooftop garden high above the city. Magical midnight indigo starry sky with a huge luminous moon and silhouettes of city rooftops with tiny twinkling lights in the distance. Framing the left is a great old tree with hanging amber lanterns and fireflies, stone paving foreground. Exactly TWO small empty wooden chairs next to each other near center seen from behind looking out on a glowing blue pond to the right. Romantic and peaceful. The panoramic views are very important. Empty stone terrace spans entire lower third.
+-->
